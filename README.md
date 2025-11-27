@@ -1,130 +1,182 @@
-# ZettelNoteLinks
+# Zettel Note Links
 
-An Obsidian plugin that creates a new note with a link back to the previous note, perfect for Zettelkasten-style note-taking.
+An Obsidian plugin that streamlines Zettelkasten-style note-taking by creating new notes with automatic backlinks to the note you were viewing. Perfect for building interconnected knowledge graphs and maintaining context as your ideas evolve.
+
+## Overview
+
+When practicing the Zettelkasten method, every new idea should connect to existing knowledge. This plugin makes that effortless: press a hotkey, name your new note, and start writing—a link back to the source note is automatically added, preserving the context and creating bidirectional connections in your knowledge graph.
 
 ## Features
 
-- **Quick note creation**: Press `Ctrl+N` to instantly create a new linked note
-- **Automatic backlinking**: Every new note includes a link to the note you were viewing
-- **Immediate rename prompt**: Title the note right away - no timestamp clutter
-- **Respects your settings**: New notes are created in your configured default location
-- **Customizable spacing**: Configure how many blank lines appear before the backlink (default: 5)
+- **One-key note creation**: Press `Ctrl+N` (or your custom hotkey) to instantly create a linked note
+- **Automatic context preservation**: Every new note includes a backlink to the note you were viewing
+- **Smart naming**: Immediately prompted to give your note a meaningful title—no timestamp clutter
+- **Seamless integration**: Respects your Obsidian settings for default note locations
+- **Customizable layout**: Configure spacing between your writing area and the backlink (default: 5 blank lines)
+- **Lightweight**: No dependencies, minimal overhead
 
 ## Installation
 
-### Step 1: Enable the Plugin
+### Manual Installation
 
-This plugin is already installed in your vault at `.obsidian/plugins/zettel-note-links/`
+1. Download the latest release from the [releases page](../../releases) (or clone this repository)
+2. Extract the plugin files to your vault's plugins folder:
+   ```
+   <your-vault>/.obsidian/plugins/zettel-note-links/
+   ```
+3. The folder should contain at least: `main.js`, `manifest.json`, and `styles.css`
+4. Restart Obsidian or reload the vault
 
-1. Open Obsidian Settings (gear icon or `Ctrl+,`)
+### Enable the Plugin
+
+1. Open Obsidian **Settings** (gear icon or `Ctrl+,`)
 2. Navigate to **Community Plugins**
-3. If needed, click **Turn on community plugins** (disable Safe Mode)
-4. Scroll down to find **ZettelNoteLinks** in the installed plugins list
-5. Toggle it **ON**
+3. If necessary, disable **Safe Mode** by clicking "Turn on community plugins"
+4. Find **Zettel Note Links** in the installed plugins list
+5. Toggle the switch to **enable** the plugin
 
-### Step 2: IMPORTANT - Fix Hotkey Conflict
+### Configure Hotkey
 
-⚠️ **The `Ctrl+N` hotkey will NOT work until you disable the default "Create new note" command.**
+⚠️ **Important**: Obsidian's built-in "Create new note" command uses `Ctrl+N` by default, which will conflict with this plugin.
 
-Obsidian's built-in "Create new note" command uses `Ctrl+N` by default. You must remove this hotkey:
-
+**Option 1: Replace the default hotkey** (recommended)
 1. Open **Settings** → **Hotkeys**
-2. Search for "**Create new note**" (this is the core Obsidian command)
-3. Click the **X** next to the `Ctrl+N` hotkey to remove it
-4. The ZettelNoteLinks plugin's `Ctrl+N` hotkey will now work
+2. Search for "**Create new note**" (the core Obsidian command)
+3. Click the **X** next to `Ctrl+N` to remove it
+4. The plugin's `Ctrl+N` hotkey will now work
 
-**Alternatively**, you can assign a different hotkey to ZettelNoteLinks:
-1. In **Settings** → **Hotkeys**
+**Option 2: Use a different hotkey**
+1. Open **Settings** → **Hotkeys**
 2. Search for "**Create new note with link to current note**"
-3. Click the **+** icon and assign your preferred hotkey
+3. Click the **+** icon and assign your preferred hotkey (e.g., `Ctrl+Shift+N`)
 
 ## Usage
 
-### Creating a Linked Note
+### Basic Workflow
 
-1. Open any note in your vault (e.g., "My Research Topic")
-2. Press `Ctrl+N`
-3. A rename dialog will appear immediately - type your new note's title
-4. Press `Enter` to confirm the name
-5. The new note opens with:
-   - Your cursor at the top of the file
-   - 5 blank lines for writing
-   - A link to "My Research Topic" at the bottom
+1. Open any note in your vault (e.g., "Understanding Cognitive Load")
+2. Press `Ctrl+N` (or your configured hotkey)
+3. A rename dialog appears—type a title for your new note (e.g., "Working Memory Capacity")
+4. Press `Enter` to confirm
+5. Your new note opens with:
+   - The cursor positioned at the top for immediate writing
+   - Several blank lines for your content
+   - A link to the source note at the bottom: `[[Understanding Cognitive Load]]`
 
-### Example Workflow
+### Example: Building a Knowledge Chain
 
-You're reading `Debugging the Radiant Wave Update Paradox.md` and have a new insight:
+You're reading a note called `Database Normalization` and realize you need to explore third normal form in depth:
 
 1. Press `Ctrl+N`
-2. Name the new note: `Solution - Update Script Refactor`
-3. Start writing your idea at the top
-4. The link `[[Debugging the Radiant Wave Update Paradox]]` is automatically added at the bottom
+2. Type: `Third Normal Form - Deep Dive`
+3. Start writing your exploration
+4. The backlink `[[Database Normalization]]` is automatically added
 
-This creates a bidirectional connection in your knowledge graph!
+Later, while writing that note, you have another insight:
+1. Press `Ctrl+N` again
+2. Type: `Transitive Dependencies Explained`
+3. Continue your thought chain
+4. The link `[[Third Normal Form - Deep Dive]]` connects it back
+
+This creates a traceable path through your thinking: `Database Normalization` → `Third Normal Form - Deep Dive` → `Transitive Dependencies Explained`
 
 ## Configuration
 
-### Settings Panel
+### Plugin Settings
 
-Access plugin settings: **Settings** → **Community Plugins** → **ZettelNoteLinks**
+Access the settings panel: **Settings** → **Community Plugins** → **Zettel Note Links**
 
-**Number of newlines**: How many blank lines to add before the backlink (default: 5)
-- Increase for more writing space
-- Decrease if you prefer the link closer to your content
-- Set to 0 to have the link immediately after your text
+**Number of newlines** (default: 5)
+- Controls how many blank lines appear before the backlink
+- Higher values = more writing space before you see the link
+- Lower values = backlink appears sooner as you scroll
+- Set to `0` for the link to appear immediately after the cursor
 
-### Default Note Location
+### Note Location Behavior
 
-The plugin respects Obsidian's **Files & Links** settings:
+The plugin respects your existing Obsidian configuration:
 
 **Settings** → **Files & Links** → **Default location for new notes**
-- If set to "In the folder specified below" → new notes go there
-- If set to "Same folder as current file" → new notes go in the same folder
 
-## Workflow Tips
+- **"Vault folder"**: New notes created in the root of your vault
+- **"Same folder as current file"**: New notes appear alongside the source note
+- **"In the folder specified below"**: New notes go to your designated folder (e.g., `Zettelkasten/` or `Notes/`)
+
+## Use Cases
 
 ### Zettelkasten Method
-- Use `Ctrl+N` when reading a note sparks a new idea
-- The backlink creates a trail of thought through your vault
-- Follow links backward to trace how ideas connected
+Build a network of atomic ideas where each note represents a single concept and links preserve the conceptual relationships. The automatic backlink ensures you never lose the thread of thought.
 
-### Trail Notes
-- Create sequential notes in `Trails/` folder for deep dives
-- Each note links to the previous one
-- Build a narrative chain of exploration
+### Research Trails
+Create sequential "trail notes" that document your exploration of a topic. Each note in the trail links back to the previous one, forming a narrative of discovery.
 
-### Fleeting → Permanent
-- Quick capture fleeting thoughts with `Ctrl+N`
-- The backlink shows the context where the idea originated
-- Later, refine fleeting notes into permanent knowledge
+### Idea Capture
+Quickly capture fleeting thoughts while preserving their source context. The backlink reminds you later why the idea was relevant and where it came from.
+
+### Learning Journeys
+Document your learning process by creating linked notes as you progress through material. The backlink chain becomes a map of your learning path.
 
 ## Troubleshooting
 
-### Plugin doesn't respond to `Ctrl+N`
-→ Remove the hotkey from Obsidian's built-in "Create new note" command (see Installation Step 2)
+### The hotkey doesn't work
+**Solution**: Remove `Ctrl+N` from Obsidian's built-in "Create new note" command (see Installation → Configure Hotkey)
 
-### Notes created in wrong folder
-→ Check **Settings** → **Files & Links** → **Default location for new notes**
+### Notes appear in the wrong folder
+**Solution**: Check **Settings** → **Files & Links** → **Default location for new notes**
 
-### No rename dialog appears
-→ Check that the plugin is enabled in **Settings** → **Community Plugins**
-→ Try reloading Obsidian (Ctrl+R or restart)
+### The rename dialog doesn't appear
+**Solution**:
+- Verify the plugin is enabled in **Settings** → **Community Plugins**
+- Reload Obsidian (`Ctrl+R` or restart the application)
+- Check the console (Ctrl+Shift+I) for error messages
 
-### Link not appearing in new notes
-→ Check the "Number of newlines" setting - scroll down in the new note to see the link
-→ Increase the setting if you want it closer to the top
+### I can't find the backlink in new notes
+**Solution**:
+- Scroll down—the link appears after the configured number of blank lines
+- Check your "Number of newlines" setting and reduce it if needed
+- Try setting it to `0` temporarily to see the link immediately
+
+### The plugin creates "Untitled" notes that I can't rename
+**Solution**: This usually indicates the rename dialog is being blocked. Disable other plugins temporarily to identify conflicts, or check for Obsidian updates.
 
 ## Development
 
-To modify and rebuild the plugin:
+Want to modify or contribute to this plugin?
 
+### Setup
 ```bash
 cd .obsidian/plugins/zettel-note-links
 npm install
-npm run build
-# Reload the plugin in Obsidian (Ctrl+R or disable/enable in Community Plugins)
 ```
+
+### Build
+```bash
+npm run build        # Production build
+npm run dev          # Development build with watch mode
+```
+
+### Testing
+After building, reload the plugin in Obsidian:
+- Press `Ctrl+R` to reload Obsidian
+- Or disable and re-enable the plugin in **Settings** → **Community Plugins**
+
+### Project Structure
+- `main.ts` - Core plugin logic
+- `manifest.json` - Plugin metadata
+- `styles.css` - Styling (if any)
+- `esbuild.config.mjs` - Build configuration
 
 ## License
 
-MIT
+MIT License - feel free to use, modify, and distribute this plugin.
+
+## Support
+
+If you encounter issues or have suggestions:
+- Check the [Troubleshooting](#troubleshooting) section above
+- Review existing issues in the repository
+- Open a new issue with details about your setup and the problem
+
+## Credits
+
+Designed for Zettelkasten practitioners who value seamless note creation and automatic context preservation.
