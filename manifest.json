@@ -1,0 +1,10 @@
+{
+	"id": "zettel-note-links",
+	"name": "ZettelNoteLinks",
+	"version": "1.0.0",
+	"minAppVersion": "0.15.0",
+	"description": "Creates a new note with automatic backlinking. Press Ctrl+N, name your note, and start writing with a link to the previous note already added.",
+	"author": "nclack",
+	"authorUrl": "",
+	"isDesktopOnly": false
+}
